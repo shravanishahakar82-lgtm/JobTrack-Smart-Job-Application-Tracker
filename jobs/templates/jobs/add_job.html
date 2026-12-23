@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Job | JobTrack</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>JobTrack</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'add_job' %}" class="active">Add New Job</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Job Application Tracker
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Add New Job</h1>
+                <p>Keep track of your job applications.</p>
+            </div>
+        </header>
+
+
+        <!-- Job Form -->
+        <section class="form-container">
+
+            <h2>Job Details</h2>
+
+            <p>Enter the details of the job you applied for.</p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="form-errors">
+                        Please correct the errors below.
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-fields">
+
+                    {{ form.as_p }}
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="btn-primary">
+                        Save Job
+                    </button>
+
+                    <a href="{% url 'dashboard' %}" class="btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Details | JobTrack</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2>JobTrack</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'add_job' %}">+ Add New Job</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Job Application Tracker</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Job Details</h1>
+                <p>View complete information about your application.</p>
+            </div>
+        </header>
+
+
+        <!-- JOB DETAILS CARD -->
+
+        <section class="job-detail-container">
+
+            <div class="job-detail-header">
+
+                <div>
+                    <h2>{{ job.job_role }}</h2>
+                    <p>{{ job.company_name }}</p>
+                </div>
+
+                <span class="status status-{{ job.status|slugify }}">
+                    {{ job.get_status_display }}
+                </span>
+
+            </div>
+
+
+            <div class="job-detail-grid">
+
+                <div class="detail-item">
+                    <h4>Company Name</h4>
+                    <p>{{ job.company_name }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <h4>Job Role</h4>
+                    <p>{{ job.job_role }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <h4>Location</h4>
+                    <p>{{ job.location }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <h4>Job Type</h4>
+                    <p>{{ job.get_job_type_display }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <h4>Application Status</h4>
+                    <p>{{ job.get_status_display }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <h4>Applied Date</h4>
+                    <p>{{ job.applied_date|date:"d F Y" }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <h4>Added On</h4>
+                    <p>{{ job.created_at|date:"d F Y, h:i A" }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <h4>Job Posting Link</h4>
+
+                    {% if job.job_link %}
+                        <a href="{{ job.job_link }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Open Job Posting
+                        </a>
+                    {% else %}
+                        <p>Not provided</p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- NOTES -->
+
+            <div class="job-notes">
+
+                <h3>Additional Notes</h3>
+
+                {% if job.notes %}
+                    <p>{{ job.notes|linebreaksbr }}</p>
+                {% else %}
+                    <p>No additional notes added.</p>
+                {% endif %}
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="job-detail-actions">
+
+                <a href="{% url 'dashboard' %}" class="btn-secondary">
+                    Back to Dashboard
+                </a>
+
+                <a href="{% url 'edit_job' job.id %}" class="btn-primary">
+                    Edit Application
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

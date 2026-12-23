@@ -1,0 +1,681 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobTrack | Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>JobTrack</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="active">
+                Dashboard
+            </a>
+
+            <a href="{% url 'add_job' %}">
+                + Add New Job
+            </a>
+
+            <!-- LOGOUT -->
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Job Application Tracker</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Track and manage your job applications.</p>
+            </div>
+
+            <div class="user">
+                Welcome, {{ request.user.username }}
+            </div>
+
+        </header>
+
+
+        <!-- SUCCESS / ERROR MESSAGES -->
+        {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             DASHBOARD STATISTICS
+        ========================================== -->
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Applications</h3>
+                <h1>{{ total_jobs }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Wishlist</h3>
+                <h1>{{ wishlist }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Applied</h3>
+                <h1>{{ applied }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <h1>{{ pending }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Online Assessment</h3>
+                <h1>{{ online_assessment }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Interviews</h3>
+                <h1>{{ interviews }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Selected</h3>
+                <h1>{{ selected }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Rejected</h3>
+                <h1>{{ rejected }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Withdrawn</h3>
+                <h1>{{ withdrawn }}</h1>
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             DASHBOARD CHARTS & ANALYTICS
+        ========================================== -->
+
+        <section class="analytics-section">
+
+            <div class="analytics-heading">
+                <h2>Dashboard Analytics</h2>
+                <p>Visual insights into your job application progress.</p>
+            </div>
+
+            <div class="charts-grid">
+
+                <!-- APPLICATION STATUS CHART -->
+                <div class="chart-card">
+
+                    <h3>Application Status</h3>
+
+                    <p>Distribution of applications by status.</p>
+
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- JOB TYPE DISTRIBUTION CHART -->
+                <div class="chart-card">
+
+                    <h3>Job Type Distribution</h3>
+
+                    <p>Applications by employment type.</p>
+
+                    <div class="chart-container">
+                        <canvas id="jobTypeChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- MONTHLY APPLICATION TREND -->
+                <div class="chart-card chart-card-wide">
+
+                    <h3>Monthly Application Trend</h3>
+
+                    <p>Your application activity over the last six months.</p>
+
+                    <div class="chart-container trend-chart">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             CHART DATA FROM DJANGO
+        ========================================== -->
+
+        {{ status_labels|json_script:"status-labels" }}
+        {{ status_values|json_script:"status-values" }}
+
+        {{ job_type_labels|json_script:"job-type-labels" }}
+        {{ job_type_values|json_script:"job-type-values" }}
+
+        {{ monthly_labels|json_script:"monthly-labels" }}
+        {{ monthly_values|json_script:"monthly-values" }}
+
+
+        <!-- ==========================================
+             SEARCH AND FILTER
+        ========================================== -->
+
+        <section class="filter-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Search & Filter</h2>
+
+                    <p class="form-description">
+                        Find applications using company, role, location or filters.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form method="GET"
+                  action="{% url 'dashboard' %}"
+                  class="filter-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search company, role or location..."
+                    value="{{ search_query }}"
+                >
+
+                <select name="status">
+
+                    <option value="">All Statuses</option>
+
+                    {% for value, label in status_choices %}
+
+                    <option value="{{ value }}"
+                        {% if selected_status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <select name="job_type">
+
+                    <option value="">All Job Types</option>
+
+                    {% for value, label in job_type_choices %}
+
+                    <option value="{{ value }}"
+                        {% if selected_job_type == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <button type="submit" class="btn-primary">
+                    Search / Filter
+                </button>
+
+                <a href="{% url 'dashboard' %}" class="btn-secondary">
+                    Reset
+                </a>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==========================================
+             APPLICATIONS TABLE
+        ========================================== -->
+
+        <section class="applications">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Recent Applications</h2>
+
+                    <p class="form-description">
+                        Keep track of your job application progress.
+                    </p>
+                </div>
+
+                <a href="{% url 'add_job' %}" class="add-btn">
+                    + Add New Job
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Location</th>
+                            <th>Job Type</th>
+                            <th>Status</th>
+                            <th>Applied Date</th>
+                            <th>Job Link</th>
+                            <th>View Details</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for job in jobs %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ job.company_name }}</strong>
+                            </td>
+
+                            <td>{{ job.job_role }}</td>
+
+                            <td>{{ job.location }}</td>
+
+                            <td>{{ job.get_job_type_display }}</td>
+
+                            <td>
+                                <span class="status status-{{ job.status|slugify }}">
+                                    {{ job.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ job.applied_date|date:"d M Y" }}
+                            </td>
+
+                            <td>
+
+                                {% if job.job_link %}
+
+                                <a href="{{ job.job_link }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    View Job
+                                </a>
+
+                                {% else %}
+
+                                —
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <a href="{% url 'job_detail' job.id %}"
+                                   class="view-link">
+                                    View Details
+                                </a>
+
+                            </td>
+
+
+                            <td class="action-buttons">
+
+                                <a href="{% url 'edit_job' job.id %}"
+                                   class="btn-secondary">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'delete_job' job.id %}"
+                                   class="btn-primary">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="9" class="empty">
+
+                                <h3>No Applications Found!</h3>
+
+                                <p>
+
+                                    {% if search_query or selected_status or selected_job_type %}
+
+                                        Try changing your search or filter criteria.
+
+                                    {% else %}
+
+                                        Start tracking your job applications by adding your first job.
+
+                                    {% endif %}
+
+                                </p>
+
+                                <br>
+
+                                <a href="{% url 'add_job' %}" class="add-btn">
+                                    + Add New Job
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ==========================================
+                 PAGINATION
+            ========================================== -->
+
+            {% if jobs.has_other_pages %}
+
+            <div class="pagination">
+
+                <div class="pagination-info">
+
+                    Showing page
+                    <strong>{{ jobs.number }}</strong>
+                    of
+                    <strong>{{ jobs.paginator.num_pages }}</strong>
+
+                </div>
+
+
+                <div class="pagination-buttons">
+
+                    {% if jobs.has_previous %}
+
+                    <!-- FIRST PAGE -->
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page=1"
+                       class="page-link">
+                        First
+                    </a>
+
+                    <!-- PREVIOUS PAGE -->
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ jobs.previous_page_number }}"
+                       class="page-link">
+                        Previous
+                    </a>
+
+                    {% endif %}
+
+
+                    <!-- CURRENT PAGE -->
+                    <span class="current-page">
+                        {{ jobs.number }}
+                    </span>
+
+
+                    {% if jobs.has_next %}
+
+                    <!-- NEXT PAGE -->
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ jobs.next_page_number }}"
+                       class="page-link">
+                        Next
+                    </a>
+
+                    <!-- LAST PAGE -->
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ jobs.paginator.num_pages }}"
+                       class="page-link">
+                        Last
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         CHART.JS LIBRARY
+    ========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        // GET DATA FROM DJANGO
+
+        const statusLabels = JSON.parse(
+            document.getElementById('status-labels').textContent
+        );
+
+        const statusValues = JSON.parse(
+            document.getElementById('status-values').textContent
+        );
+
+        const jobTypeLabels = JSON.parse(
+            document.getElementById('job-type-labels').textContent
+        );
+
+        const jobTypeValues = JSON.parse(
+            document.getElementById('job-type-values').textContent
+        );
+
+        const monthlyLabels = JSON.parse(
+            document.getElementById('monthly-labels').textContent
+        );
+
+        const monthlyValues = JSON.parse(
+            document.getElementById('monthly-values').textContent
+        );
+
+
+        // 1. APPLICATION STATUS DOUGHNUT CHART
+
+        new Chart(document.getElementById('statusChart'), {
+
+            type: 'doughnut',
+
+            data: {
+                labels: statusLabels,
+
+                datasets: [{
+                    data: statusValues,
+
+                    backgroundColor: [
+                        '#2563eb',
+                        '#06b6d4',
+                        '#f59e0b',
+                        '#8b5cf6',
+                        '#10b981',
+                        '#ef4444',
+                        '#64748b',
+                        '#ec4899'
+                    ],
+
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+
+        });
+
+
+        // 2. JOB TYPE BAR CHART
+
+        new Chart(document.getElementById('jobTypeChart'), {
+
+            type: 'bar',
+
+            data: {
+                labels: jobTypeLabels,
+
+                datasets: [{
+                    label: 'Applications',
+                    data: jobTypeValues,
+
+                    backgroundColor: '#2563eb',
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+
+        });
+
+
+        // 3. MONTHLY APPLICATION TREND
+
+        new Chart(document.getElementById('monthlyChart'), {
+
+            type: 'line',
+
+            data: {
+                labels: monthlyLabels,
+
+                datasets: [{
+                    label: 'Applications',
+                    data: monthlyValues,
+
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.12)',
+
+                    fill: true,
+                    tension: 0.4,
+
+                    pointRadius: 5,
+                    pointBackgroundColor: '#2563eb'
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
