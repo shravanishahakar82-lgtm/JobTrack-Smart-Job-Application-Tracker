@@ -1,14 +1,14 @@
 # JobTrack – Smart Job Application Management System
 
-JobTrack is a Django-based web application designed to help users organize, track, and manage their job applications in one place.
+A web-based job application tracking system built with **Python and Django** to help users organize applications, monitor recruitment progress, and manage their job search efficiently.
 
-It provides a centralized dashboard where users can monitor application progress, update job statuses, search and filter applications, and visualize their job search activity through interactive charts.
+JobTrack provides a centralized dashboard with application statistics, interactive visualizations, and tools to manage the complete job application lifecycle.
 
-## Features
+## Key Features
 
-- User Registration, Login and Logout
-- Add, View, Edit and Delete Job Applications
-- Track application status:
+- **User Authentication:** Secure registration, login, and logout.
+- **Application Management:** Create, view, update, and delete job applications.
+- **Application Tracking:** Monitor progress across eight stages:
   - Wishlist
   - Applied
   - Pending
@@ -17,88 +17,33 @@ It provides a centralized dashboard where users can monitor application progress
   - Selected
   - Rejected
   - Withdrawn
-- Store company name, job role, location, salary and job type
-- Record application dates and interview dates
-- Add job links and personal notes
-- Search by company name, job role and location
-- Filter applications by status and job type
-- Pagination for application records
-- Dashboard with application statistics
-- Interactive charts using Chart.js
-- Form validation
-- SQLite database integration
+- **Search Functionality:** Search applications by company, job role, and location.
+- **Advanced Filtering:** Filter applications by status and employment type.
+- **Dashboard Analytics:** View application statistics and track job search activity.
+- **Data Visualization:** Interactive charts for application status, job type distribution, and monthly application trends.
+- **Pagination:** Navigate application records efficiently.
+- **Form Validation:** Validate user inputs while creating and updating applications.
+- **Application Details:** Maintain salary information, application dates, interview schedules, job links, and notes.
 
-## Tech Stack
+## Technology Stack
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| Python | Programming Language |
-| Django | Backend Framework |
-| HTML | Page Structure |
-| CSS | Styling and UI |
-| JavaScript | Interactive Elements |
-| SQLite | Database |
-| Chart.js | Data Visualization |
-| VS Code | Development Environment |
+| Programming Language | Python |
+| Backend Framework | Django |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
+| Data Visualization | Chart.js |
+| Development Environment | Visual Studio Code |
+| Version Control | Git, GitHub |
 
-## Screenshots
+## Application Workflow
 
-### Dashboard Overview
-![Dashboard Overview](screenshots/dashboard-overview.webp)
-
-### Dashboard Analytics
-![Dashboard Analytics](screenshots/dashboard-analytics.webp)
-
-### Monthly Application Trend and Search Filters
-![Monthly Trend and Filters](screenshots/monthly-trend-and-filters.webp)
-
-### Recent Applications and Pagination
-![Applications and Pagination](screenshots/recent-applications-and-pagination.webp)
-
-## Getting Started
-
-### 1. Clone the Repository
-
-```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd JobTrack
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### 3. Activate the Virtual Environment
-
-For Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate
-```
-
-### 4. Install Django
-
-```bash
-pip install django
-```
-
-### 5. Apply Database Migrations
-
-```bash
-python manage.py migrate
-```
-
-### 6. Run the Development Server
-
-```bash
-python manage.py runserver
-```
-
-Open the application in your browser:
-
-http://127.0.0.1:8000/
+1. Register or log in to the application.
+2. Add job opportunities with company and role details.
+3. Update application status as the recruitment process progresses.
+4. Search and filter applications based on different criteria.
+5. Monitor application statistics and trends through the dashboard.
 
 ## Project Structure
 
@@ -106,7 +51,6 @@ http://127.0.0.1:8000/
 JobTrack/
 │
 ├── config/
-│   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
 │   ├── asgi.py
@@ -124,51 +68,113 @@ JobTrack/
 │   │   │   ├── delete_job.html
 │   │   │   ├── edit_job.html
 │   │   │   └── job_detail.html
-│   │   ├── registration/
-│   │   │   └── login.html
-│   ├── admin.py
-│   ├── apps.py
+│   │   └── registration/
+│   │       └── login.html
 │   ├── forms.py
 │   ├── models.py
-│   ├── tests.py
 │   ├── urls.py
-│   └── views.py
+│   ├── views.py
+│   └── tests.py
 │
 ├── users/
 │   ├── migrations/
-│   ├── admin.py
-│   ├── apps.py
 │   ├── models.py
-│   ├── tests.py
-│   └── views.py
+│   ├── views.py
+│   └── ...
 │
 ├── screenshots/
-│   ├── dashboard-overview.webp
-│   ├── dashboard-analytics.webp
-│   ├── monthly-trend-and-filters.webp
-│   └── recent-applications-and-pagination.webp
+│   ├── Dashboard 1.png
+│   ├── Dashboard 2.png
+│   ├── Dashboard 3.png
+│   ├── Dashboard 4.png
+│   └── Dashboard 5.png
 │
-├── venv/
-├── db.sqlite3
+├── .gitignore
 ├── manage.py
 └── README.md
 ```
 
-## Future Improvements
+## Installation and Setup
 
-- Email notifications for interview schedules
-- Export job application records to Excel or CSV
-- Advanced dashboard analytics
-- Resume and document attachment support
-- Cloud deployment
+### Prerequisites
+
+- Python 3.x
+- Git
+- pip
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shravanishahakar82-lgtm/JobTrack-Smart-Job-Application-Tracker.git
+cd JobTrack-Smart-Job-Application-Tracker
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 3. Activate the Environment
+
+For Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install django
+```
+
+### 5. Apply Database Migrations
+
+```bash
+python manage.py migrate
+```
+
+### 6. Run the Development Server
+
+```bash
+python manage.py runserver
+```
+
+Open the application at:
+
+`http://127.0.0.1:8000/`
+
+## Future Enhancements
+
+- Email notifications for interview schedules and follow-ups.
+- Export application records to CSV or Excel.
+- Advanced analytics and reporting.
+- Resume and document attachment support.
+- Cloud deployment.
 
 ## Author
 
 **Shravani Shahakar**
 
-- GitHub: https://github.com/shravanishahakar82-lgtm
-- LinkedIn: https://www.linkedin.com/in/shravanishahakar/
+- GitHub: [github.com/shravanishahakar82-lgtm](https://github.com/shravanishahakar82-lgtm)
+- LinkedIn: [linkedin.com/in/shravanishahakar](https://www.linkedin.com/in/shravanishahakar/)
 
 ---
 
-Developed as a portfolio project to demonstrate practical skills in Python, Django, database management, and web application development.
+## Application Screenshots
+
+### Dashboard Overview
+![Dashboard Overview](screenshots/Dashboard%201.png)
+
+### Dashboard Analytics
+![Dashboard Analytics](screenshots/Dashboard%202.png)
+
+### Application Statistics
+![Application Statistics](screenshots/Dashboard%203.png)
+
+### Recent Applications
+![Recent Applications](screenshots/Dashboard%204.png)
+
+### Application Management
+![Application Management](screenshots/Dashboard%205.png)
