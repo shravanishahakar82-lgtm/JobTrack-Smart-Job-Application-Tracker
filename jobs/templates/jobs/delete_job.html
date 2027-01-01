@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Job | JobTrack</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>JobTrack</h2>
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'add_job' %}">Add New Job</a>
+    </nav>
+    <div class="sidebar-bottom">Job Application Tracker</div>
+</aside>
+
+<main class="main-content">
+    <header>
+        <div>
+            <h1>Delete Job Application</h1>
+            <p>Review before deleting this application.</p>
+        </div>
+    </header>
+
+    <section class="form-container">
+        <h2>Are you sure?</h2>
+
+        <p>
+            Do you really want to delete your application for
+            <strong>{{ job.job_role }}</strong> at
+            <strong>{{ job.company_name }}</strong>?
+        </p>
+
+        <p>This action cannot be undone.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-primary">
+                    Yes, Delete
+                </button>
+
+                <a href="{% url 'dashboard' %}" class="btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
